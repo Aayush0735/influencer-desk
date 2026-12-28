@@ -158,7 +158,7 @@ const REPORTS: Record<string, string> = { influencers: 'Campaign influencers', d
 const known = (v: unknown) => (v === null || v === undefined || v === '' || (Array.isArray(v) && !v.length) ? 'Unavailable' : Array.isArray(v) ? v.join(', ') : v)
 const yes = (v: unknown) => (v ? 'Yes' : 'No')
 const stamp = (s: string | null) => (s ? s.slice(0, 16).replace('T', ' ') : '')
-function report(kind: string, campaign: number | null): [string[], unknown[][]] {
+function report(kind: string, campaign: number | null, full: boolean): [string[], unknown[][]] {
   const people = scoped(campaign).sort((a, b) => a.campaign_id - b.campaign_id || (a.rank ?? 1e9) - (b.rank ?? 1e9) || a.id - b.id).map(personOut), ids = new Set(people.map((p) => p.id))
   switch (kind) {
     case 'influencers': return [['Campaign', 'Username', 'Profile URL', 'Niche', 'City', 'Country', 'Followers', 'Engagement %', 'Score', 'Confidence %', 'Recommendation', 'Reason', 'Missing data', 'Flags', 'Stage', 'Simulated'],
@@ -168,7 +168,7 @@ function report(kind: string, campaign: number | null): [string[], unknown[][]] 
     case 'outreach': return [['Campaign', 'Username', 'Status', 'Message', 'Written by', 'Approved at (UTC)', 'Channel', 'Sent at (UTC)', 'Attempts', 'Next follow-up (UTC)', 'Error', 'Simulated'],
       db.drafts.filter((d) => d.selected && ids.has(d.link_id)).map(messageOut).map((m) => [m.campaign_name, m.username, m.status, m.body, m.engine, stamp(m.approved_at), m.provider ?? '', stamp(m.sent_at), m.attempts, stamp(m.next_follow_up_at), m.error ?? '', yes(m.is_simulated)])]
     case 'contacts': return [['Username', 'Type', 'Value', 'Origin', 'Source', 'Format check', 'Confirmed by a person', 'Flags', 'Recorded at (UTC)', 'Simulated'],
-      db.contacts.filter((c) => !campaign || c.campaign_id === campaign).map((c) => { const i = db.influencers.find((x) => x.id === c.influencer_id)!; return [i.username, c.type, db.role === 'viewer' ? c.masked : c.value, c.provenance.replaceAll('_', ' '), c.source, c.validation_status.replaceAll('_', ' '), yes(c.verified_at), c.flags.join('; '), stamp(c.created_at), yes(i.is_simulated)] })]
+      db.contacts.filter((c) => !campaign || c.campaign_id === campaign).map((c) => { const i = db.influencers.find((x) => x.id === c.influencer_id)!; return [i.username, c.type, full && db.role !== 'viewer' ? c.value : c.masked, c.provenance.replaceAll('_', ' '), c.source, c.validation_status.replaceAll('_', ' '), yes(c.verified_at), c.flags.join('; '), stamp(c.created_at), yes(i.is_simulated)] })]
     case 'responses': return [['Campaign', 'Username', 'Received at (UTC)', 'Category', 'Summary', 'Reply', 'Needs review', 'Classified by', 'Source', 'Simulated'],
       db.answers.filter((a) => ids.has(a.link_id)).map(answerOut).map((a) => [a.campaign_name, a.username, stamp(a.received_at), a.category ?? 'Not processed', a.summary ?? '', a.body, yes(a.requires_human_review), a.engine ?? '', a.source, yes(a.is_simulated)])]
     default: return [['Campaign', 'In campaign', 'Analysed', 'Shortlisted', 'Approved', 'Sent', 'Replied', 'Response rate %', 'Positive replies', 'Phones shared', 'Emails shared', 'Opted out', 'Awaiting reply'],
@@ -468,7 +468,9 @@ const ROUTES: [string, RegExp, (a: Ask) => unknown][] = [
   }],
   ['GET', /^\/reports$/, () => Object.entries(REPORTS).map(([id, title]) => ({ id, title }))],
   ['GET', /^\/reports\/(\w+)$/, async (a) => {
-    const campaign = campaignIn(a), format = a.params.get('format') === 'xlsx' ? 'xlsx' : 'csv', [columns, rows] = report(a.id, campaign)
+    if (!REPORTS[a.id]) refuse('Report not found.', 404)
+    const campaign = campaignIn(a), format = a.params.get('format'), [columns, rows] = report(a.id, campaign, Boolean(format))
+    if (!format) return { title: REPORTS[a.id], columns, rows: rows.slice(0, 200), total: rows.length }
     audit('report.exported', 'report', a.id)
     const { content } = await agent<{ content: string }>('export', { name: REPORTS[a.id], text: campaign ? planOf(campaign).name : 'All campaigns', columns, rows, format })
     return new FileAnswer(new Blob([Uint8Array.from(atob(content), (c) => c.charCodeAt(0))]), `${a.id}-report${campaign ? `-campaign-${campaign}` : ''}.${format}`)
