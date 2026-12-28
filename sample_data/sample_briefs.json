@@ -1,0 +1,25 @@
+{
+  "notice": "SIMULATED DATA. These people do not exist. For demos and tests only.",
+  "briefs": [
+    {
+      "title": "Summer fashion, India",
+      "client": "Aurora Threads (demo)",
+      "brief": "Find Instagram fashion and lifestyle influencers based in India with 20,000–100,000 followers. They should have good engagement, an Indian audience, relevant content, and an authentic profile."
+    },
+    {
+      "title": "Skincare launch in Mumbai",
+      "client": "Aurora Threads (demo)",
+      "brief": "We're launching a monsoon skincare range and want beauty creators in Mumbai between 10k and 2 lakh followers, engagement above 2%, content in English or Hindi. Goal is product sales. Budget 5,000 to 60,000 INR per creator."
+    },
+    {
+      "title": "Budget travel series",
+      "client": "Aurora Threads (demo)",
+      "brief": "Looking for travel vloggers across India, minimum 15k followers, who do honest budget itineraries. Barter stays, brand awareness objective."
+    },
+    {
+      "title": "Vague brief (asks for clarification)",
+      "client": "Aurora Threads (demo)",
+      "brief": "We need some good influencers for our new launch, as soon as possible."
+    }
+  ]
+}

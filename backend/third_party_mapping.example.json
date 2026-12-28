@@ -1,0 +1,16 @@
+{
+  "auth_header": "Authorization",
+  "auth_prefix": "Bearer ",
+  "search": {
+    "path": "/v1/creators/search",
+    "params": { "categories": "niches", "country": "country", "followers_min": "min_followers", "followers_max": "max_followers", "cursor": "cursor", "limit": "limit" },
+    "items": "data.results",
+    "username": "handle",
+    "next_cursor": "data.next"
+  },
+  "profile": {
+    "path": "/v1/creators/{username}",
+    "root": "data",
+    "fields": { "full_name": "name", "bio": "biography", "niche": "categories", "city": "location.city", "country": "location.country", "followers": "stats.followers", "engagement_rate": "stats.engagement_rate" }
+  }
+}

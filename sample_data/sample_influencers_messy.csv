@@ -1,0 +1,21 @@
+IG Handle,Name,Followers,Category
+@amara.travel_sim,Amara (Simulated),"47,400","Travel, Lifestyle"
+@hugo.travel_sim,Hugo (Simulated),"41,300","Travel, Lifestyle"
+@lena.food_sim,Lena (Simulated),"120,600",Food
+@marcus.food_sim,Marcus (Simulated),"167,900",Food
+@noor.food_sim,Noor (Simulated),"171,700",Food
+@priyal.food_sim,Priyal (Simulated),"210,300",Food
+@samar.fitness_sim,Samar (Simulated),"61,600",Fitness
+@gauri.fitness_sim,Gauri (Simulated),"23,500",Fitness
+@rahil.fitness_sim,Rahil (Simulated),"30,500",Fitness
+@bela.fitness_sim,Bela (Simulated),"33,400",Fitness
+@charu.tech_sim,Charu (Simulated),"164,600",Technology
+@dhruv.tech_sim,Dhruv (Simulated),"258,200",Technology
+https://www.instagram.com/AMARA.TRAVEL_SIM/,Duplicate as a link,,
+ hugo.travel_sim ,Duplicate with spaces,,
+@has spaces here,Invalid,,
+@bad!!handle,Invalid,,
+,No handle,,
+@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,Too long,,
+https://www.instagram.com/p/ABC123/,"A post, not a profile",,
+@nobody.knows_sim,Not in any provider,lots,Fashion
