@@ -4,6 +4,8 @@ An influencer research and outreach platform for marketing agencies. Nine agents
 a list of Instagram handles or a client brief, and turn it into scored influencers, personalised messages, sorted replies and reports.
 A person approves the shortlist and every message.
 
+**[See the architecture and try the live demo](https://influencer-desk-sooty.vercel.app)** (fictional data, no sign-in, nothing is sent)
+
 **It runs with no API keys.** Without credentials it uses a simulated dataset and an offline rules engine, and labels both on screen.
 
 | | |

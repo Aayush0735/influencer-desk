@@ -1,6 +1,6 @@
 # Public demo
 
-The public site shows the architecture at `/` and a working dashboard at `/demo`. Visitors need no account, and nothing is sent to anyone.
+The [public site](https://influencer-desk-sooty.vercel.app) shows the architecture at `/` and a working dashboard at `/demo`. Visitors need no account, and nothing is sent to anyone.
 
 ## What is real
 
@@ -47,5 +47,10 @@ Open <http://localhost:5174>.
 
 ## Deploy it
 
-Import the repository in Vercel and deploy. [`vercel.json`](../vercel.json) holds the build settings, and no environment variables are needed.
-Every push to `main` deploys again.
+[`vercel.json`](../vercel.json) holds the build settings, and no environment variables are needed. The site was first deployed by uploading the
+committed files, so a push does not update it yet. In the Vercel project, press **Connect Git** and choose this repository; from then on every
+push to `main` deploys again. To deploy without connecting it, pack the committed files and drop the archive on the project's page in Vercel:
+
+```sh
+git archive --format=zip -o influencer-desk.zip HEAD
+```
